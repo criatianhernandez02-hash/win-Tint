@@ -29,22 +29,37 @@
   if (window.ResizeObserver) new ResizeObserver(measure).observe(bar); else window.addEventListener('resize', measure);
 })();
 
-// Shade picker: the tinted photo fades in over the clear-glass photo
+// Shade picker: a drawing of the side windows (inline SVG). The rear side window takes the film you pick; the
+// front window stays clear. Buttons and the slider stay in step; the drawing, its tag and its spoken label follow.
 (function () {
-  var top = document.getElementById('shade-top'), range = document.getElementById('shade-range');
-  if (!top || !range) return;
+  var film = document.getElementById('shade-film'), range = document.getElementById('shade-range');
+  if (!film || !range) return;
+  var art = document.getElementById('shade-art'), tag = document.getElementById('shade-tag');
   var btns = Array.prototype.slice.call(document.querySelectorAll('.shade'));
   var book = document.getElementById('shade-book'), base = book && book.getAttribute('href');
+  // slider position (0 to 1) to how dark the drawn film is: each preset lands near "1 minus the light let through"
+  var stops = [[0, 0], [0.3, 0.5], [0.55, 0.65], [0.8, 0.8], [1, 0.95]];
+  function dark(v) {
+    for (var i = 1; i < stops.length; i++) {
+      var a = stops[i - 1], b = stops[i];
+      if (v <= b[0]) return a[1] + (b[1] - a[1]) * (v - a[0]) / (b[0] - a[0]);
+    }
+    return stops[stops.length - 1][1];
+  }
   function set(v, from) {
-    top.style.opacity = v;
+    var hit = btns.filter(function (b) { return Math.abs(Number(b.getAttribute('data-v')) - v) < 0.06; })[0];
+    var label = hit ? hit.textContent.trim() : Math.round(v * 100) + '% of full tint';
+    film.style.opacity = dark(v).toFixed(3);
+    if (tag) tag.textContent = 'Rear \u00b7 ' + label;
+    if (art) art.setAttribute('aria-label', 'Drawing of a car\u2019s side windows. The front window has no film; the rear side window is shown ' +
+      (label === 'Clear' ? 'clear' : 'with ' + label + (hit ? ' film' : '')) + '.');
+    range.setAttribute('aria-valuetext', label);
     if (book) {
-      var hit = btns.filter(function (b) { return Math.abs(Number(b.getAttribute('data-v')) - v) < 0.06; })[0];
-      var label = hit ? hit.textContent.trim() : Math.round(v * 100) + '% of full tint';
       book.textContent = 'Book online with ' + label;
       book.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + 'shade=' + encodeURIComponent(label));
     }
     if (from !== 'range') range.value = Math.round(v * 100);
-    btns.forEach(function (b) { b.setAttribute('aria-pressed', Math.abs(Number(b.getAttribute('data-v')) - v) < 0.06 ? 'true' : 'false'); });
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b === hit ? 'true' : 'false'); });
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { set(Number(b.getAttribute('data-v'))); }); });
   range.addEventListener('input', function () { set(range.value / 100, 'range'); });

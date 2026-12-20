@@ -71,19 +71,59 @@ var h=document.documentElement;h.className+=" js";window.__reveal=setTimeout(fun
 
   <section class="section section-alt" id="shade">
     <div class="wrap shade-grid">
-      <div class="reveal">
+      <div class="shade-intro reveal">
         <p class="eyebrow">Pick a shade</p>
         <h2>See it before you book it.</h2>
         <p class="lead">The number is how much light gets through. Lower is darker. Shown on the rear side window.</p>
+      </div>
+      <figure class="shade-stage reveal">
+        <div class="shade-art">
+          <svg id="shade-art" viewBox="20 40 600 330" role="img" aria-label="Drawing of a car&#8217;s side windows. The front window has no film; the rear side window is shown with 20% film.">
+            <defs>
+              <linearGradient id="sa-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2d35"/><stop offset="1" stop-color="#18181d"/></linearGradient>
+              <linearGradient id="sa-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e9ef"/><stop offset="1" stop-color="#a7b2bf"/></linearGradient>
+              <linearGradient id="sa-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24252c"/><stop offset="1" stop-color="#0d0d10"/></linearGradient>
+              <clipPath id="sa-front"><path d="M100 250C140 200 175 140 210 116C235 106 280 104 312 104V250Z"/></clipPath>
+              <clipPath id="sa-rear"><path d="M336 104C400 104 440 108 470 118C505 132 535 180 562 250H336Z"/></clipPath>
+            </defs>
+            <rect width="640" height="420" fill="url(#sa-bg)"/>
+            <path d="M40 262C90 250 150 140 200 104C230 90 300 86 400 88C470 90 520 118 600 262Z" fill="url(#sa-paint)"/>
+            <path d="M40 262C90 250 150 140 200 104C230 90 300 86 400 88C470 90 520 118 600 262" fill="none" stroke="#8b8d98" stroke-width="2" opacity=".55"/>
+            <g clip-path="url(#sa-front)">
+              <rect x="90" y="96" width="230" height="160" fill="url(#sa-glass)"/>
+              <ellipse cx="178" cy="214" rx="46" ry="50" fill="none" stroke="#2d323c" stroke-width="9"/>
+              <rect x="252" y="132" width="40" height="44" rx="14" fill="#3a404c"/>
+              <path d="M238 250 246 188C248 180 296 180 300 188L312 250Z" fill="#3a404c"/>
+              <path d="M128 250 214 104H236L150 250ZM166 250 252 104H262L176 250Z" fill="#fff" opacity=".16"/>
+            </g>
+            <g clip-path="url(#sa-rear)">
+              <rect x="330" y="96" width="240" height="160" fill="url(#sa-glass)"/>
+              <rect x="372" y="140" width="40" height="40" rx="14" fill="#3a404c"/>
+              <path d="M358 250 366 192C368 184 414 184 418 192L430 250Z" fill="#3a404c"/>
+              <rect x="458" y="152" width="32" height="32" rx="12" fill="#4b515d"/>
+              <path class="shade-film" id="shade-film" d="M330 96H570V256H330Z" fill="#06070a" opacity=".8"/>
+              <path d="M380 250 446 104H468L402 250ZM414 250 480 104H488L422 250Z" fill="#fff" opacity=".14"/>
+            </g>
+            <path d="M100 250C140 200 175 140 210 116C235 106 280 104 312 104V250Z" fill="none" stroke="#c9cbd2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M336 104C400 104 440 108 470 118C505 132 535 180 562 250H336Z" fill="none" stroke="#e3ac2f" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M0 262H640V420H0Z" fill="url(#sa-paint)"/>
+            <path d="M24 258H616" stroke="#d8dae0" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <path d="M0 338C200 330 440 330 640 338" fill="none" stroke="#fff" stroke-width="2" opacity=".08"/>
+            <path d="M324 262V420" stroke="#050506" stroke-width="3"/>
+            <rect x="236" y="290" width="50" height="10" rx="5" fill="#9fa2ab"/>
+            <rect x="418" y="290" width="50" height="10" rx="5" fill="#9fa2ab"/>
+            <path d="M66 262 74 234C78 226 106 226 110 234L114 254Z" fill="#1d1e24" stroke="#34353e" stroke-width="2"/>
+          </svg>
+          <span class="shade-tag">Front &#183; no film</span>
+          <span class="shade-tag shade-tag-on" id="shade-tag">Rear &#183; 20%</span>
+        </div>
+        <figcaption class="wipe-label">Illustration. Real film looks different in daylight.</figcaption>
+      </figure>
+      <div class="shade-controls reveal">
         <div class="shades" role="group" aria-label="Tint shade"><button class="shade" type="button" data-v="0" aria-pressed="false">Clear</button><button class="shade" type="button" data-v="0.3" aria-pressed="false">50%</button><button class="shade" type="button" data-v="0.55" aria-pressed="false">35%</button><button class="shade" type="button" data-v="0.8" aria-pressed="true">20%</button><button class="shade" type="button" data-v="1" aria-pressed="false">5%</button></div>
-        <label class="shade-range"><span class="sr-only">Tint darkness</span><input type="range" id="shade-range" min="0" max="100" value="80"></label>
+        <label class="shade-range"><span class="sr-only">Tint darkness</span><input type="range" id="shade-range" min="0" max="100" value="80" aria-valuetext="20%"></label>
         <a class="btn btn-gold" id="shade-book" href="https://live.vcita.com/site/86zma94bc2xw35nb/online-scheduling" target="_blank" rel="noopener">Book online with this shade</a>
         <p class="law">California restricts tint on the windshield and the front side windows, and allows darker film on the rear side and back windows when the car has both outside mirrors. The rules are specific — ask us what is legal for your vehicle before you choose a shade. <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&amp;sectionNum=26708" target="_blank" rel="noopener">California Vehicle Code 26708</a>. Not legal advice.</p>
-      </div>
-      <div class="shade-stage reveal">
-        <img src="car-clear.jpg" alt="The same car with clear, untinted glass" loading="lazy" width="1200" height="1490">
-        <img class="shade-top" id="shade-top" src="car-tinted.jpg" alt="" loading="lazy" width="1200" height="1490">
-        <p class="wipe-label">Illustration. Real film looks different in daylight.</p>
       </div>
     </div>
   </section>

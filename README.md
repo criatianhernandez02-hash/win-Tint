@@ -8,9 +8,10 @@ the four film prices ($179 / $279 / $379 / $599), the 4.9 rating from 359 review
 phone number, and the booking links, which point at their real vcita scheduler. Anything their site does not
 state — how long a job takes, whether you can wait, cure time — is deliberately absent rather than guessed.
 
-**The car is AI-generated and labelled "Illustration" on the page.** Before this is ever used as their real
-site, it should be replaced with a photo of a real car from their bay. Only the rear side window darkens in
-the shade picker, because California restricts tint on the windshield and front side windows.
+**The hero car is AI-generated and labelled "Illustration" on the page.** Before this is ever used as their
+real site, it should be replaced with a photo of a real car from their bay. The shade picker is a drawing
+(inline SVG in `index.html`, our own), also captioned "Illustration": only its rear side window takes the film,
+because California restricts tint on the windshield and front side windows.
 
 The logo is a concept the owner has not approved.
 
@@ -21,7 +22,7 @@ The logo is a concept the owner has not approved.
 | `index.html` | The whole page |
 | `styles.css` | The look |
 | `site.js` | Shade picker, section reveals, sticky-header measurement |
-| `car-dirty.jpg` · `car-tinted.jpg` · `car-clear.jpg` | The hero sweep and the shade picker |
+| `hero-clean.mp4` · `hero-poster.jpg` · `hero-still.jpg` | The hero clip, its poster and its final frame (site.js swaps to it if autoplay is refused) |
 | `icon.svg` | Browser tab icon |
 
 Everything sits at the top level on purpose: GitHub's drag-and-drop uploader silently drops folders, which
