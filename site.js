@@ -10,11 +10,24 @@
 // The hero clip. A <video> handles its own buffering, but autoplay is refused often enough — a reduced-motion
 // preference, a data saver, some iOS states — that the page must not depend on it. If it has not started shortly
 // after load, drop to the final frame so nobody sits looking at a dirty car forever.
+// It starts here, not from an autoplay attribute, so a visitor who asked for less motion gets the clean car as a still
+// and can still press Play. The button beside the AI label pauses the film, and plays it again once it has ended.
 (function () {
-  var v = document.querySelector('.car-film');
+  var v = document.querySelector('.car-film'), toggle = document.getElementById('film-toggle');
   if (!v) return;
-  var p = v.play();
-  if (p && p.catch) { p.catch(function () {}); }
+  function start() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (toggle) {
+    var sync = function () {
+      toggle.classList.toggle('is-paused', v.paused || v.ended);
+      toggle.setAttribute('aria-label', v.ended ? 'Play the film again' : v.paused ? 'Play the film' : 'Pause the film');
+    };
+    ['play', 'pause', 'ended'].forEach(function (e) { v.addEventListener(e, sync); });
+    toggle.addEventListener('click', function () { if (v.paused || v.ended) start(); else v.pause(); });
+    toggle.hidden = false;
+    sync();
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.poster = 'hero-still.jpg'; return; }
+  start();
   setTimeout(function () {
     if (v.currentTime === 0 || v.paused) { v.poster = 'hero-still.jpg'; }
   }, 2200);
@@ -36,7 +49,7 @@
   if (!film || !range) return;
   var art = document.getElementById('shade-art'), tag = document.getElementById('shade-tag');
   var btns = Array.prototype.slice.call(document.querySelectorAll('.shade'));
-  var book = document.getElementById('shade-book'), base = book && book.getAttribute('href');
+  var book = document.getElementById('shade-book'), words = document.getElementById('shade-book-text'), base = book && book.getAttribute('href');
   // slider position (0 to 1) to how dark the drawn film is: each preset lands near "1 minus the light let through"
   var stops = [[0, 0], [0.3, 0.5], [0.55, 0.65], [0.8, 0.8], [1, 0.95]];
   function dark(v) {
@@ -55,7 +68,7 @@
       (label === 'Clear' ? 'clear' : 'with ' + label + (hit ? ' film' : '')) + '.');
     range.setAttribute('aria-valuetext', label);
     if (book) {
-      book.textContent = 'Book online with ' + label;
+      if (words) words.textContent = 'Book online with ' + label;
       book.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + 'shade=' + encodeURIComponent(label));
     }
     if (from !== 'range') range.value = Math.round(v * 100);

@@ -54,13 +54,23 @@ padding:clamp(40px,8vw,90px) 0 clamp(34px,5vw,64px);overflow:hidden}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(94deg,#0b0b0df7 0%,#0b0b0de8 30%,#0b0b0d8c 55%,#0b0b0d26 78%,transparent 100%)}
 .hero-copy{position:relative;z-index:1;max-width:640px}
 .hero-sub{font-size:1.15rem;color:var(--muted);max-width:30em;margin:20px 0 24px;text-shadow:0 1px 14px #000}
-.rating{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-size:14.5px;color:var(--muted);line-height:1.35;margin-bottom:26px}
-.rating-score{font:700 2.6rem/1 Sora,sans-serif;color:#fff}
+.rating{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-size:14.5px;color:#d7d6db;text-shadow:0 1px 10px #000;line-height:1.35;margin-bottom:26px}
+.rating-score{font:400 2.6rem/1 Sora,sans-serif;color:var(--gold)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-payoff{margin:26px 0 0;font:700 12px Syncopate,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
 opacity:0;animation:payoff .9s ease 4.6s forwards}
 @keyframes payoff{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.hero-label{position:absolute;right:14px;bottom:12px;z-index:1;margin:0;font-size:11.5px;color:#ffffffb3;background:#00000080;padding:3px 8px;border-radius:4px}
+/* AI label and the pause button for the film, side by side */
+.film-bar{position:absolute;right:20px;bottom:18px;z-index:2;display:flex;align-items:center;gap:10px}
+.hero-label{margin:0;padding:6px 10px;border-radius:5px;background:#0b0b0dc7;color:#f0eee8;font-size:13px;line-height:1.35;text-wrap:balance}
+.film-toggle{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #ffffff99;background:#0b0b0dc7;color:#fff;cursor:pointer}
+.film-toggle[hidden]{display:none}
+.film-toggle svg{display:block;width:20px;height:20px;margin:auto;fill:currentColor}
+.film-toggle .i-play,.film-toggle.is-paused .i-pause{display:none}
+.film-toggle.is-paused .i-play{display:inline}
+/* A link that opens another site carries a small corner arrow; screen readers hear where it goes */
+:root{--ext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M3 1.6h7.4V9M10.4 1.6 1.4 10.6'/%3E%3C/svg%3E")}
+.ext::after{content:"";display:inline-block;width:.68em;height:.68em;margin-left:.45em;background:currentColor;-webkit-mask:var(--ext) center/contain no-repeat;mask:var(--ext) center/contain no-repeat}
 @keyframes sheen{to{translate:120% 0}}
 
 .strip{background:var(--foil-flat);color:var(--gold-ink)}
@@ -87,7 +97,7 @@ html.js .reveal.is-in{opacity:1;transform:none}   /* must match the specificity 
 .shade-intro{grid-area:intro;align-self:end}.shade-intro .lead{margin-bottom:0}
 .shade-controls{grid-area:controls;align-self:start}
 .shades{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
-.shade{min-width:64px;padding:12px 16px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Sora,sans-serif;cursor:pointer}
+.shade{min-width:64px;padding:12px 16px;border-radius:6px;border:1.5px solid #74747f;background:transparent;color:var(--ink);font:600 15px Sora,sans-serif;cursor:pointer}
 .shade:hover{border-color:var(--gold)}
 .shade[aria-pressed="true"]{background:var(--foil);color:var(--gold-ink);border-color:transparent}
 .shade-range{display:block;margin-bottom:22px}
@@ -116,12 +126,15 @@ html.js .reveal.is-in{opacity:1;transform:none}   /* must match the specificity 
 .qa[open] summary::after{content:"\2013"}
 .qa p{color:var(--muted);margin:10px 0 0}
 .qa-src{display:block;margin-top:8px;font-size:12.5px;color:#7e7d84}
-.topics{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.topics li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#d7d6db}
+/* The space kept for real customer reviews: a gold quote mark, no invented words */
+.review-slot{display:flex;align-items:center;gap:22px;margin-top:34px;padding-top:30px;border-top:1px solid #e3ac2f66}
+.review-slot h3{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;margin-bottom:8px}
+.review-slot p{margin:0;color:var(--muted);max-width:44em}
+.quote-mark{flex:none;width:clamp(44px,6vw,68px);height:auto;color:var(--gold)}
 .locs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .loc{padding:28px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
 .loc h3{font-size:1.5rem;margin-bottom:6px}
-.loc-rate{color:var(--muted);font-size:15px}
+.loc-rate{color:#d7d6db;font-size:15px}
 .loc-addr{display:flex;gap:10px;align-items:flex-start;color:#e9e7e1}
 .loc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .hours{margin:26px 0 8px;font-weight:500}.about{color:var(--muted);margin:0;max-width:46em}
@@ -133,7 +146,7 @@ html.js .reveal.is-in{opacity:1;transform:none}   /* must match the specificity 
 .site-footer a{color:#fff;text-decoration:none}
 .mobile-bar{display:none}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .reveal,html.js .reveal.is-in{opacity:1;transform:none;transition:none}
 .hero-payoff{opacity:1;animation:none}.shade-film{transition:none}}
 @media (max-width:900px){
 body{font-size:16px;padding-bottom:60px}
@@ -151,7 +164,7 @@ body{font-size:16px;padding-bottom:60px}
 .hero-copy h1{font-size:clamp(1.8rem,7.6vw,2.4rem);text-shadow:0 2px 18px #000}
 .hero-sub{margin:16px 0 14px;font-size:1.02rem}
 .rating{margin-bottom:16px}.rating-score{font-size:2.1rem}
-.hero-label{bottom:auto;top:12px}
+.film-bar{top:12px;right:20px;bottom:auto;left:20px;justify-content:space-between}.hero-label{max-width:226px}
 .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1.5fr;position:fixed;inset:auto 0 0 0;z-index:35;background:#000;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .mobile-bar a{color:#fff;text-align:center;padding:17px 0;text-decoration:none;font:600 15px Sora,sans-serif;border-left:1px solid var(--line)}
 .mobile-bar a:first-child{border-left:0}
