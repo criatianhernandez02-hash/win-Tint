@@ -157,6 +157,13 @@ body{font-size:16px;padding-bottom:60px}
 .mobile-bar a:first-child{border-left:0}
 .mobile-bar .primary{background:var(--foil);color:var(--gold-ink)}
 }
+/* Films, Services and Locations step down with the screen: four across, then two, then one. Services had no phone
+   rule at all, so four 86px columns cut the words off mid-letter. On a phone each service is a row: icon, then text. */
+@media (max-width:900px){.films,.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.locs,.svcs{grid-template-columns:minmax(0,1fr)}
+.svc{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:16px;padding:18px}
+.svc-icon{grid-row:span 2;margin:0}
+.loc{padding:24px 20px}}
 @media (max-width:520px){.films{grid-template-columns:1fr}}
 /* Shade picker on a phone: the drawing sits between the heading and the buttons, so it stays in view while you pick */
 @media (max-width:900px){.shade-grid{grid-template-columns:1fr;grid-template-areas:"intro" "stage" "controls";row-gap:24px}
