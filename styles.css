@@ -1,3 +1,7 @@
+/* The fonts live in this folder, so no visit is reported to Google. Licences: the *-OFL.txt files. */
+@font-face { font-family: "Sora"; src: url("sora-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Syncopate"; src: url("syncopate-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Syncopate"; src: url("syncopate-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 *,*::before,*::after{box-sizing:border-box}
 :root{--bg:#0b0b0d;--panel:#131317;--line:#26262c;--ink:#f5f4f0;--muted:#a3a2a8;--gold:#e3ac2f;--gold-ink:#1a1204;
 --foil:linear-gradient(115deg,#7a5410 0%,#c8922a 22%,#f6d977 40%,#fff6c9 50%,#efc758 60%,#b57e1e 78%,#6e4b0e 100%);
@@ -15,7 +19,6 @@ p{margin:0 0 14px}a{color:inherit}img{max-width:100%;display:block}
 .skip:focus{position:fixed;top:8px;left:8px;z-index:99;background:#fff;color:#000;padding:8px 12px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .icon{width:20px;height:20px;flex:none}
-.stars{color:var(--gold);letter-spacing:2px}
 .topbar{position:sticky;top:0;z-index:40}
 .demo-banner{padding:7px 16px;background:var(--gold);color:var(--gold-ink);font-size:13px;line-height:1.35;font-weight:600;text-align:center}
 .demo-short{display:none}
@@ -102,7 +105,7 @@ html.js .reveal.is-in{opacity:1;transform:none}   /* must match the specificity 
 .shade[aria-pressed="true"]{background:var(--foil);color:var(--gold-ink);border-color:transparent}
 .shade-range{display:block;margin-bottom:22px}
 .shade-range input{width:100%;accent-color:var(--gold);height:32px}
-.law{font-size:14.5px;color:var(--muted);border-left:3px solid var(--gold);padding-left:14px;margin:0}
+.law{font-size:14.5px;color:var(--muted);border-left:3px solid var(--gold);padding-left:14px;margin:18px 0 0}
 /* The shade picker is a drawing (inline SVG in index.html): only the rear side window takes the film */
 .shade-stage{grid-area:stage;margin:0}
 .shade-art{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#101014}

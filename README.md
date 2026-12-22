@@ -28,6 +28,7 @@ The logo is a concept the owner has not approved. The top strip and the footer b
 | `site.js` | The hero film and its pause button, shade picker, section reveals, sticky-header measurement |
 | `hero-clean.mp4` · `hero-poster.jpg` · `hero-still.jpg` | The hero clip, its poster and its final frame (site.js swaps to it if autoplay is refused) |
 | `icon.svg` | Browser tab icon |
+| `sora-*` · `syncopate-*` | The two fonts and their licences, kept here so the page loads nothing from Google |
 
 Everything sits at the top level on purpose: GitHub's drag-and-drop uploader silently drops folders, which
 breaks every image path. No build step, no server code, nothing to install.
@@ -40,7 +41,7 @@ without JavaScript: if `site.js` never arrives, everything still renders.
 1. Make a new repository with a **lowercase** name, e.g. `five-star-auto-tint`. Pages URLs are
    case-sensitive, and a capital letter is what caused the 404 on iPhone last time.
 2. Tick **Add a README file** so the repo is not empty, then **Add file → Upload files**.
-3. Drag in **all seven files from this folder at once**, including this README. Do not drag the folder itself.
+3. Drag in **every file from this folder at once**, including this README. Do not drag the folder itself.
 4. Commit.
 5. **Settings → Pages →** Source `Deploy from a branch`, Branch `main`, folder `/ (root)`. Save.
 6. Wait two or three minutes for the first build, then open
