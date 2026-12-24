@@ -33,14 +33,18 @@ An independent rebuild from the written rules got 8.02% a year and found no use 
 - Gains are taxed as short-term income in a normal account. A rough 24% bracket sketch leaves about 6% of the 8%. An IRA avoids that.
 
 ## Day trading: tested and rejected
-Published day-trading rules, run on real 1-minute prices. This table covers only the period **after** the best-known one was published (May 2024 to Sep 2026), at a low cost of 0.01% per trade, unlevered. Treasury bills paid roughly 4% a year over that time with no risk.
+Published day-trading rules on real 1-minute prices, unlevered, at a low cost of 0.01% per trade. SPY from 2007 and QQQ from 2011, both to Sep 2026. "Since" means after the best-known rule was published (May 2024). Figures exclude interest on idle cash; Treasury bills averaged 4.2% a year in the "since" period.
 
-| Rule | SPY, per year | QQQ, per year |
-|---|---|---|
-| "Noise area" momentum | -4.7% | +5.2% (2.5% if filled one minute late) |
-| Last half-hour momentum | -4.2% | -3.7% |
-| 5-minute opening range breakout | -5.5% | -2.3% |
-| Above/below VWAP | -57% | -55% |
+| Rule, return per year | SPY, all years | SPY, since | QQQ, all years | QQQ, since |
+|---|---|---|---|---|
+| "Noise area" momentum | 4.1% | -4.7% | 6.1% | 5.2% |
+| Last half-hour momentum | -2.0% | -4.2% | -3.9% | -3.7% |
+| 5-minute opening range breakout | -0.8% | -5.5% | 0.4% | -2.3% |
+| Above/below VWAP | -57% | -57% | -49% | -55% |
+
+The test engine reproduces the "noise area" authors' own published years closely (2022: 25.5% vs 24.4%, 2023: 38.1% vs 37.2%).
+
+**Watch list: "noise area" on QQQ.** It met four of the five pass marks fixed before testing. It failed the one asking for the rule to work on a second index fund: since May 2024 it lost 4.7% a year on SPY and 13% a year on IWM. Its own result since then is not statistically different from zero, and a one-minute delay in filling cuts it from 5.2% to 2.5%. Worth tracking on paper, not worth money yet.
 
 **Breakouts on "stocks in play"** (published at 41.6% a year): with identical trades from 2016 to 2023 and no slippage, the result is +187% or -44% a year depending only on whether the stop is assumed to be hit in the same minute as the entry. One-minute data cannot settle that. At 0.10% slippage it loses either way.
 
@@ -52,7 +56,7 @@ python bot.py               # today's plan, sends nothing, no account needed
 python bot.py --paper       # place pretend-money orders (needs ALPACA_KEY_ID and ALPACA_SECRET_KEY for a PAPER account)
 python -m pytest            # safety tests
 ```
-Run it once each trading day, a few minutes after 9:30 ET.
+Run it once each trading day, a few minutes after 9:30 ET. Trading the dip half at 9:35, 9:40 or 10:00 instead of the exact open changed its result by about 1 point a year or less.
 
 ## Safety rules in the bot
 - Refuses any plan that needs borrowing or shorting.
