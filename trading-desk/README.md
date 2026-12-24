@@ -42,7 +42,7 @@ Published day-trading rules on real 1-minute prices, unlevered, at a low cost of
 | 5-minute opening range breakout | -0.8% | -5.5% | 0.4% | -2.3% |
 | Above/below VWAP | -57% | -57% | -49% | -55% |
 
-The test engine reproduces the "noise area" authors' own published years closely (2022: 25.5% vs 24.4%, 2023: 38.1% vs 37.2%).
+The test engine tracks the "noise area" authors' own published years, though not exactly (mine vs theirs, SPY at up to 4x: 2018 49% vs 61%, 2022 26% vs 24%, 2023 38% vs 37%, 2024 29% vs 32%).
 
 **Watch list: "noise area" on QQQ.** It met four of the five pass marks fixed before testing. It failed the one asking for the rule to work on a second index fund: since May 2024 it lost 4.7% a year on SPY and 13% a year on IWM. Its own result since then is not statistically different from zero, and a one-minute delay in filling cuts it from 5.2% to 2.5%. Worth tracking on paper, not worth money yet.
 
@@ -67,4 +67,6 @@ Run it once each trading day, a few minutes after 9:30 ET. Trading the dip half 
 - The event calendar in `news_guard.py` ends **Feb 28, 2027**. After that the bot refuses to trade until it is updated.
 
 ## Before real money
+The `--paper` mode has been tested only against a simulated broker so far, not a real Alpaca paper account.
+
 Run on paper for at least 60 trading days. That proves the plumbing works and that fills cost what the test assumed. It cannot prove the edge is real; 60 days is far too short for that.
